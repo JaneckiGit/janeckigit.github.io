@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image-2026-12.jpg",
         width: 1200,
         height: 630,
         alt: TITLE,
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image.jpg"],
+    images: ["/og-image-2026-12.jpg"],
   },
   category: "technology",
   // Search Console / Bing Webmaster Tools ownership meta tags (optional).
@@ -117,7 +117,7 @@ const jsonLd = {
   name: NAME,
   alternateName: "Janecki Mateusz",
   url: SITE_URL,
-  image: `${SITE_URL}/profile.jpg`,
+  image: `${SITE_URL}/profile-2026-12.jpg`,
   jobTitle: "Test Automation Intern",
   description: DESCRIPTION,
   email: "mailto:mateuszjanecki04@gmail.com",

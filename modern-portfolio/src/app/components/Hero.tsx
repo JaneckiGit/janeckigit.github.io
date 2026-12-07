@@ -155,7 +155,7 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
             <div className="glass glass-sheen rounded-[2rem] p-3">
               <div className="overflow-hidden rounded-[1.5rem]">
                 <Image
-                  src="/profile.jpg"
+                  src="/profile-2026-12.jpg"
                   alt="Mateusz Janecki"
                   width={520}
                   height={640}
