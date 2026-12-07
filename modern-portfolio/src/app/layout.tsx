@@ -2,8 +2,12 @@ import "./globals.css";
 import React from "react";
 import type { Metadata } from "next";
 import Script from "next/script";
+import AnalyticsEvents from "./components/AnalyticsEvents";
 import {
+  BING_SITE_VERIFICATION,
+  CLARITY_PROJECT_ID,
   COOKIEBOT_CBID,
+  GOOGLE_SITE_VERIFICATION,
   GA_MEASUREMENT_ID,
   GTM_ID,
   LINKEDIN_PARTNER_ID,
@@ -11,9 +15,9 @@ import {
 
 const SITE_URL = "https://janeckimateusz.com";
 const NAME = "Mateusz Janecki";
-const TITLE = "Mateusz Janecki — Computer Science Student & Full-stack Developer";
+const TITLE = "Mateusz Janecki — Computer Science Student & Test Automation Intern";
 const DESCRIPTION =
-  "Portfolio of Mateusz Janecki — Computer Science student in Cracow, Poland, with hands-on experience in full-stack development (Python, Django REST Framework, React), QA automation and DevOps. Certified Scrum Master (PSM I).";
+  "Portfolio of Mateusz Janecki — Computer Science student in Cracow, Poland, currently a Test Automation Intern at Accenture, with hands-on experience in full-stack development (Python, Django REST Framework, React), QA automation and DevOps. Certified Scrum Master (PSM I).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,6 +46,8 @@ export const metadata: Metadata = {
     "portfolio",
     "QA automation",
     "test automation",
+    "Test Automation Intern",
+    "Accenture",
     "DevOps",
     "Azure DevOps",
     "CI/CD",
@@ -80,7 +86,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Mateusz Janecki — Computer Science Student & Full-stack Developer",
+        alt: TITLE,
       },
     ],
   },
@@ -91,6 +97,11 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   category: "technology",
+  // Search Console / Bing Webmaster Tools ownership meta tags (optional).
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    ...(BING_SITE_VERIFICATION ? { other: { "msvalidate.01": BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 const jsonLd = {
@@ -100,7 +111,7 @@ const jsonLd = {
   alternateName: "Janecki Mateusz",
   url: SITE_URL,
   image: `${SITE_URL}/profile.jpg`,
-  jobTitle: "Full-stack Developer Intern",
+  jobTitle: "Test Automation Intern",
   description: DESCRIPTION,
   email: "mailto:mateuszjanecki04@gmail.com",
   telephone: "+48537789787",
@@ -114,15 +125,15 @@ const jsonLd = {
       "@type": "CollegeOrUniversity",
       name: "Cracow University of Technology",
     },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Krakow University of Economics",
+    },
   ],
   worksFor: [
     {
       "@type": "Organization",
-      name: "Unit-Unicorn",
-    },
-    {
-      "@type": "Organization",
-      name: "iSpot (Apple Premium Partner)",
+      name: "Accenture",
     },
   ],
   knowsLanguage: ["Polish", "English"],
@@ -235,6 +246,22 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Microsoft Clarity (heatmaps + session recordings) — inert until the
+            visitor accepts statistics cookies in Cookiebot. */}
+        {CLARITY_PROJECT_ID && COOKIEBOT_CBID && (
+          <script
+            type="text/plain"
+            data-cookieconsent="statistics"
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                })(window,document,"clarity","script",${JSON.stringify(CLARITY_PROJECT_ID)});
+              `,
+            }}
+          />
+        )}
         {GA_MEASUREMENT_ID && (
           <>
             <Script
@@ -264,6 +291,7 @@ export default function RootLayout({
             />
           </noscript>
         )}
+        {GA_MEASUREMENT_ID && <AnalyticsEvents />}
         {children}
       </body>
     </html>

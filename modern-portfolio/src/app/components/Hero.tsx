@@ -19,7 +19,7 @@ const stats = [
   { value: "PSM I", label: "Certified Scrum Master" },
   { value: "18", label: "Certificates & courses" },
   { value: "3rd", label: "Year of CS studies" },
-  { value: "3", label: "Tech internships" },
+  { value: "4", label: "Tech internships" },
 ];
 
 export default function Hero({ onContactClick }: { onContactClick: () => void }) {
@@ -61,7 +61,9 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
               sequence={[
                 "Computer Science Student",
                 2000,
-                "Full-stack Developer Intern",
+                "Test Automation Intern",
+                2000,
+                "Full-stack Developer",
                 2000,
                 "Python · Django · React",
                 2000,
@@ -85,8 +87,9 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
           >
             Computer Science student at Cracow University of Technology with
             hands-on experience across software development, QA and DevOps —
-            currently a full-stack developer intern at Unit-Unicorn, working
-            with Python / Django REST Framework, React and PostgreSQL.
+            currently a test automation intern at Accenture, previously a
+            full-stack developer intern at Unit-Unicorn (Python / Django REST
+            Framework, React, PostgreSQL).
           </motion.p>
 
           <motion.div

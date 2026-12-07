@@ -8,16 +8,23 @@ type Role = {
   type: string;
   period: string;
   location: string;
-  bullets: string[];
+  bullets?: string[];
   stack?: string[];
 };
 
 const experiences: Role[] = [
   {
+    title: "Test Automation — Internship",
+    company: "Accenture",
+    type: "Internship",
+    period: "Dec 2026 — Present",
+    location: "Cracow, Poland",
+  },
+  {
     title: "Full-stack Developer — Internship",
     company: "Unit-Unicorn",
     type: "Internship",
-    period: "Aug 2026 — Present",
+    period: "Aug 2026 — Nov 2026",
     location: "Cracow, Poland",
     bullets: [
       "Implementing cloud file storage synchronisation in Django REST Framework using the Google Drive API",
@@ -42,7 +49,7 @@ const experiences: Role[] = [
     title: "Brand Ambassador — iStudies",
     company: "iSpot · Apple Premium Partner",
     type: "Freelance",
-    period: "Sep 2025 — Present",
+    period: "Sep 2025 — Oct 2026",
     location: "Cracow, Poland",
     bullets: [
       "Representing iSpot's Apple education programme among students and universities; running on-campus activations",
@@ -134,6 +141,7 @@ export default function Experience() {
                   </div>
                 </div>
 
+                {exp.bullets && exp.bullets.length > 0 && (
                 <ul className="mt-4 space-y-1.5">
                   {exp.bullets.map((b) => (
                     <li
@@ -145,6 +153,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                )}
 
                 {exp.stack && (
                   <div className="mt-4 flex flex-wrap gap-2">

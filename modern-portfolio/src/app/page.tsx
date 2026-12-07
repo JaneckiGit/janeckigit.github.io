@@ -13,6 +13,7 @@ import ContactModal from "./components/ContactModal";
 import BackToTop from "./components/BackToTop";
 import LiquidBackground from "./components/LiquidBackground";
 import ScrollProgress from "./components/ScrollProgress";
+import { trackEvent } from "../lib/siteConfig";
 
 export default function Home() {
   const [isContactModalOpen, setContactModalOpen] = useState(false);
@@ -54,7 +55,12 @@ export default function Home() {
       <main className="relative z-10">
         <div className="mx-auto max-w-5xl px-4">
           <section ref={sectionRefs.home}>
-            <Hero onContactClick={() => setContactModalOpen(true)} />
+            <Hero
+              onContactClick={() => {
+                trackEvent("contact_open", { location: "hero" });
+                setContactModalOpen(true);
+              }}
+            />
           </section>
         </div>
 

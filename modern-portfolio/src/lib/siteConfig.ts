@@ -13,6 +13,9 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 export const COOKIEBOT_CBID = process.env.NEXT_PUBLIC_COOKIEBOT_CBID ?? "";
 export const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "";
 export const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "";
+export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "";
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "";
+export const BING_SITE_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "";
 
 type Gtag = (...args: unknown[]) => void;
 
