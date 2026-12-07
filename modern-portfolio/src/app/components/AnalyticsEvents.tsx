@@ -7,7 +7,7 @@ import { trackEvent } from "../../lib/siteConfig";
 //  - email_click     mailto: links
 //  - phone_click     tel: links
 //  - outbound_click  links to other sites (LinkedIn, GitHub, projects…)
-//  - section_view    first time each <section id="…"> is at least 40% visible
+//  - section_view    first time each <section id="…"> reaches mid-viewport
 // Events reach GA4 only after the visitor grants analytics consent (Consent Mode).
 export default function AnalyticsEvents() {
   useEffect(() => {
@@ -55,7 +55,10 @@ export default function AnalyticsEvents() {
                 }
               }
             },
-            { threshold: 0.4 }
+            // Fires when a section reaches the middle of the viewport. A ratio
+            // threshold would never trigger for sections taller than the screen
+            // (e.g. Experience on phones).
+            { threshold: 0, rootMargin: "0px 0px -50% 0px" }
           )
         : null;
     document.querySelectorAll("section[id]").forEach((el) => observer?.observe(el));
