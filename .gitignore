@@ -9,3 +9,4 @@ modern-portfolio/out/
 .DS_Store
 *.log
 .env*
+!modern-portfolio/.env.example

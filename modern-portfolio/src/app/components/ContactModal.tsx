@@ -2,10 +2,10 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaCheckCircle, FaTimesCircle, FaEnvelope, FaRegCopy } from "react-icons/fa";
+import { FORMSPREE_ENDPOINT, trackEvent } from "../../lib/siteConfig";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrenekgq";
 
 export default function ContactModal({
   isOpen,
@@ -27,6 +27,7 @@ export default function ContactModal({
     }
     setStatus("sending");
     try {
+      if (!FORMSPREE_ENDPOINT) throw new Error("Contact form endpoint is not configured");
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -38,6 +39,7 @@ export default function ContactModal({
         }),
       });
       if (res.ok) {
+        trackEvent("generate_lead", { form_location: "contact_modal" });
         setForm({ name: "", email: "", message: "" });
         setStatus("success");
       } else {

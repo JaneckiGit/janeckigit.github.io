@@ -63,9 +63,12 @@ export default function About() {
           <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-200">
             I&apos;m a Computer Science student at Cracow University of
             Technology with hands-on experience across software development,
-            QA and DevOps. Currently I&apos;m a full-stack developer intern at
+            QA and DevOps. Currently I&apos;m a test automation intern at
+            Accenture. Before that I was a full-stack developer intern at
             Unit-Unicorn, working in Python / Django REST Framework, React and
-            PostgreSQL.
+            PostgreSQL. Since September 2026 I&apos;m also studying Business
+            Administration (Accounting and Finance) at Krakow University of
+            Economics.
           </p>
           <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
             Previously I completed two R&amp;D internships at ABB, where I built

@@ -7,6 +7,13 @@ import SectionHeading from "./SectionHeading";
 const educationData = [
   {
     icon: <FaUniversity />,
+    title: "Krakow University of Economics",
+    subtitle: "Bachelor of Business Administration — Accounting and Finance",
+    date: "Sep 2026 — Present",
+    tags: ["Accounting", "Finance", "Business Administration"],
+  },
+  {
+    icon: <FaUniversity />,
     title: "Cracow University of Technology",
     subtitle: "Bachelor of Science — Computer Science",
     date: "Sep 2024 — Present",
@@ -16,7 +23,7 @@ const educationData = [
     icon: <FaGraduationCap />,
     title: "Upper Secondary School of Communications, Cracow",
     subtitle: "Technician — Teleinformatics",
-    date: "Sep 2019 — Sep 2024",
+    date: "Sep 2019 — Apr 2024",
     tags: ["Computer Networks", "TCP/IP", "Cybersecurity"],
   },
 ];

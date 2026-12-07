@@ -4,9 +4,9 @@
 
 # Hi, I'm Mateusz Janecki 👋
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1500&center=true&vCenter=true&width=520&lines=Computer+Science+Student;Full-stack+Developer+Intern;QA+%26+Test+Automation;DevOps+%26+CI%2FCD)](https://janeckimateusz.com)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1500&center=true&vCenter=true&width=520&lines=Computer+Science+Student;Test+Automation+Intern;Full-stack+Developer;QA+%26+Test+Automation;DevOps+%26+CI%2FCD)](https://janeckimateusz.com)
 
-**Computer Science student** at Cracow University of Technology · Full-stack developer intern at **Unit-Unicorn**
+**Computer Science student** at Cracow University of Technology · Test automation intern at **Accenture**
 📍 Cracow, Poland · 🟢 Open to new opportunities
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-janeckimateusz.com-4f46e5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://janeckimateusz.com)
@@ -21,10 +21,11 @@
 ## 🧑‍💻 About me
 
 - 🎓 **Computer Science student** at Cracow University of Technology; technician background in teleinformatics and computer networks
-- 💻 Currently a **full-stack developer intern at Unit-Unicorn** — Python / Django REST Framework, React, TypeScript and PostgreSQL
+- 🧪 Currently a **test automation intern at Accenture**
+- 💻 Previously a **full-stack developer intern at Unit-Unicorn** — Python / Django REST Framework, React, TypeScript and PostgreSQL
 - 🧪 Hands-on experience in **QA & test automation** (C# with Selenium & Appium, JavaScript with Cypress) and **DevOps** (Azure DevOps CI/CD, virtual machines) from two R&D internships at **ABB**
 - 🏅 **Professional Scrum Master™ I (PSM I)** — [verify on Credly](https://www.credly.com/badges/3d52d958-2d4a-4e41-9f34-4241112b1328) — used to working in Scrum teams across QA, development and DevOps
-- 🍏 **Brand Ambassador** for iSpot (Apple Premium Partner) · previously **Marketing Coordinator** at Kościuszkon
+- 🍏 Former **Brand Ambassador** for iSpot (Apple Premium Partner) and **Marketing Coordinator** at Kościuszkon
 
 ## 🛠️ Tech stack & tools
 
@@ -73,8 +74,9 @@
 
 | | Role | Where | When |
 |---|---|---|---|
-| 💻 | **Full-stack Developer — Internship** | Unit-Unicorn | Aug 2026 — present |
-| 🍏 | **Brand Ambassador — iStudies** | iSpot · Apple Premium Partner | Sep 2025 — present |
+| 🧪 | **Test Automation — Internship** | Accenture | Dec 2026 — present |
+| 💻 | **Full-stack Developer — Internship** | Unit-Unicorn | Aug — Nov 2026 |
+| 🍏 | **Brand Ambassador — iStudies** | iSpot · Apple Premium Partner | Sep 2025 — Oct 2026 |
 | 📣 | **Marketing Coordinator** | Kościuszkon | Dec 2024 — Jun 2025 |
 | 🧪 | **QA — Internship R&D** | ABB | Oct — Nov 2022 |
 | ⚙️ | **DevOps — Internship R&D** | ABB | Apr — May 2022 |
