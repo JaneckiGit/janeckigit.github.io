@@ -9,6 +9,7 @@ import {
 import { motion } from "framer-motion";
 import React, { useState } from "react";
 import SectionHeading from "./SectionHeading";
+import { FORMSPREE_ENDPOINT, trackEvent } from "../../lib/siteConfig";
 
 const channels = [
   {
@@ -37,7 +38,6 @@ const channels = [
   },
 ];
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrenekgq";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -53,6 +53,7 @@ export default function ContactSection() {
     e.preventDefault();
     setStatus("sending");
     try {
+      if (!FORMSPREE_ENDPOINT) throw new Error("Contact form endpoint is not configured");
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -64,6 +65,7 @@ export default function ContactSection() {
         }),
       });
       if (res.ok) {
+        trackEvent("generate_lead", { form_location: "contact_section" });
         setStatus("success");
         setForm({ name: "", email: "", message: "" });
       } else {

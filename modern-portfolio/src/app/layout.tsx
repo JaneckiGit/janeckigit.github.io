@@ -2,10 +2,14 @@ import "./globals.css";
 import React from "react";
 import type { Metadata } from "next";
 import Script from "next/script";
+import {
+  COOKIEBOT_CBID,
+  GA_MEASUREMENT_ID,
+  GTM_ID,
+  LINKEDIN_PARTNER_ID,
+} from "../lib/siteConfig";
 
 const SITE_URL = "https://janeckimateusz.com";
-const GA_MEASUREMENT_ID = "G-Q88E0JEZVD";
-const GTM_ID = "GTM-TRVSDNC5";
 const NAME = "Mateusz Janecki";
 const TITLE = "Mateusz Janecki — Computer Science Student & Full-stack Developer";
 const DESCRIPTION =
@@ -176,57 +180,90 @@ export default function RootLayout({
                 analytics_storage: 'denied',
                 wait_for_update: 500
               });
-              (function () {
+              ${
+                COOKIEBOT_CBID
+                  ? `(function () {
                 var s = document.createElement('script');
                 s.id = 'Cookiebot';
                 s.src = 'https://consent.cookiebot.com/uc.js';
                 s.type = 'text/javascript';
                 s.async = true;
-                s.setAttribute('data-cbid', '1ce4c579-d1eb-4b5d-9bf9-61bd221f10a7');
+                s.setAttribute('data-cbid', ${JSON.stringify(COOKIEBOT_CBID)});
                 document.head.appendChild(s);
-              })();
+              })();`
+                  : ""
+              }
             `,
           }}
         />
         {/* Google Tag Manager — loaded after the consent defaults above */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${GTM_ID}');
-            `,
-          }}
-        />
+        {GTM_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer',${JSON.stringify(GTM_ID)});
+              `,
+            }}
+          />
+        )}
+        {/* LinkedIn Insight Tag — only rendered when a Partner ID is configured.
+            type="text/plain" + data-cookieconsent="marketing" keeps it inert
+            until the visitor accepts marketing cookies in Cookiebot. */}
+        {LINKEDIN_PARTNER_ID && COOKIEBOT_CBID && (
+          <script
+            type="text/plain"
+            data-cookieconsent="marketing"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window._linkedin_partner_id = ${JSON.stringify(LINKEDIN_PARTNER_ID)};
+                window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+                window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+                (function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};
+                window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];
+                var b=document.createElement("script");b.type="text/javascript";b.async=true;
+                b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";
+                s.parentNode.insertBefore(b,s);})(window.lintrk);
+              `,
+            }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body className="min-h-screen antialiased">
         {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
         {children}
       </body>
     </html>
