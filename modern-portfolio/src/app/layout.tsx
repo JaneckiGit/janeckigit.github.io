@@ -59,6 +59,11 @@ export const metadata: Metadata = {
     "Poland",
     "IT student",
     "Cracow University of Technology",
+    "Politechnika Krakowska",
+    "Software Developer Kraków",
+    "Test Automation Kraków",
+    "QA Engineer Kraków",
+    "Scrum Master Kraków",
   ],
   alternates: {
     canonical: "/",
@@ -75,7 +80,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Mateusz",
+    lastName: "Janecki",
     locale: "en_US",
     url: SITE_URL,
     siteName: "Mateusz Janecki Portfolio",
@@ -117,13 +124,24 @@ const jsonLd = {
   telephone: "+48537789787",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Cracow",
+    addressLocality: "Kraków",
+    addressRegion: "Lesser Poland Voivodeship",
     addressCountry: "PL",
   },
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Professional Scrum Master I (PSM I)",
+      credentialCategory: "certification",
+      recognizedBy: { "@type": "Organization", name: "Scrum.org" },
+      url: "https://www.credly.com/badges/3d52d958-2d4a-4e41-9f34-4241112b1328",
+    },
+  ],
   alumniOf: [
     {
       "@type": "CollegeOrUniversity",
       name: "Cracow University of Technology",
+      alternateName: "Politechnika Krakowska",
     },
     {
       "@type": "CollegeOrUniversity",

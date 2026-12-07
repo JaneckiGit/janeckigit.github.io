@@ -111,7 +111,7 @@ export default function About() {
 
           <div className="mt-auto flex items-center gap-3 rounded-2xl glass-soft px-4 py-3 text-sm text-slate-600 dark:text-slate-300">
             <FaMapMarkerAlt className="text-accent" />
-            Based in Cracow, Poland — open to hybrid & remote
+            Based in Kraków (Cracow), Poland — open to hybrid & remote
           </div>
         </motion.div>
       </div>
